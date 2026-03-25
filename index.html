@@ -2,9 +2,23 @@
 
 <html lang="es">
   <head>
-    <title>HTML básico</title>
+    <title>Descubre Salamanca</title>
     <meta charset="utf-8" />
+    <!-- Se enlaza la hoja de estilos -->
     <link href="css/styles.css" rel="stylesheet" type="text/css" />
+    <!-- Tipografías de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Inclusión de la librería de iconos de Font Awesome (a cada uno os dará un código distinto) -->
+    <script
+      src="https://kit.fontawesome.com/c3fd22b8e3.js"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Para la adaptación a móvil -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
 
@@ -12,183 +26,188 @@
     <header>
       <h1>Descubre<br />Salamanca</h1>
     </header>
+    <!-- Menú. Siempre tiene la misma estructura (nav - ul - li - a), aunque en algún caso excepcional puede tener el icono hamburguesa en el nav. El ul es la lista desordenada que tiene las opciones del menú, cada una en un li (elemento de lista). Luego se incluye un a para el enlace. Al nav o al ul se le suele poner un id para acceder mejor desde JavaScript y convertirlo a menú hamburguesa -->
     <nav id="menu">
       <ul>
-        <li><a href="#ciudad">La ciudad</a></li>
+        <li>
+          <a href="#ciudad">La ciudad</a>
+        </li>
         <li><a href="#propuestas">Propuestas especiales</a></li>
-        <li><a href="#transportes">Transportes</a></li>
+        <li>
+          <a href="#transportes">Transportes</a>
+        </li>
       </ul>
     </nav>
 
-    <div class="relleno"></div>
-
-    <main>
-      <section id="ciudad">
-        <h2>La ciudad</h2>
+    <!-- Las secciones tienen un id para acceder desde el menú. Todas tienen la estructura section - h2 - contenido -->
+    <section id="ciudad">
+      <!-- El elemento i es el icono de Font Awesome tal y como nos lo dan en su página -->
+      <h2><i class="fa-solid fa-city"></i> La ciudad</h2>
+      <!-- Este div es para maquetar el contenido de la sección todo junto -->
+      <div>
+        <!-- Este div es para maquetar los dos párrafos juntos -->
         <div>
-          <div>
-            <p>
-              Salamanca es una ciudad española situada en la comunidad autónoma
-              de Castilla y León. Es conocida por su rica historia, su
-              arquitectura impresionante y su vibrante vida universitaria.
-            </p>
-            <p>
-              Se considera una joya histórica junto al río Tormes con unos
-              144.000 habitantes. Conocida como "la Ciudad Dorada" y "la Ciudad
-              del Amor" (por Calisto y Melibea), destaca por su universidad (la
-              más antigua de España, fundada en 1218) y ambiente estudiantil
-              vibrante. Su arquitectura renacentista, como la Plaza Mayor, la
-              Catedral Nueva y la Casa de las Conchas, atrae a turistas de todo
-              el mundo. Además, ofrece una animada vida nocturna y una gran
-              variedad de restaurantes, haciendo de Salamanca un destino
-              cultural y turístico imprescindible en España.
-            </p>
-          </div>
-          <figure>
-            <img src="img/15825342581.jpg" alt="Huerto de Calixto y Melibea" />
-          </figure>
+          <p>
+            Salamanca es una ciudad española situada en la comunidad autónoma de
+            Castilla y León. Es conocida por su rica historia, su arquitectura
+            impresionante y su vibrante vida universitaria.
+          </p>
+          <p>
+            Se considera una joya histórica junto al río Tormes con unos 144.000
+            habitantes. Conocida como "la Ciudad Dorada" y "la Ciudad del Amor"
+            (por Calisto y Melibea), destaca por su universidad (la más antigua
+            de España, fundada en 1218) y ambiente estudiantil vibrante. Su
+            arquitectura renacentista, como la Plaza Mayor, la Catedral Nueva y
+            la Casa de las Conchas, atrae a turistas de todo el mundo. Además,
+            ofrece una animada vida nocturna y una gran variedad de
+            restaurantes, haciendo de Salamanca un destino cultural y turístico
+            imprescindible en España.
+          </p>
         </div>
-      </section>
+        <!-- Cada imagen irá dentro de un figure. Si tiene pie de foto (figcaption) el alt del img va vacío. Si no, se incluye la descripción de la imagen -->
+        <figure>
+          <img src="img/15825342581.jpg" alt="Huerto de Calixto y Melibea" />
+        </figure>
+      </div>
+    </section>
 
-      <section id="propuestas">
-        <h2>Propuestas especiales</h2>
-        <div>
-          <figure>
-            <img src="img/planes1.jpg" alt="" />
-            <figcaption>
-              <a
-                href="https://salamanca.es/es/propuestas-especiales/salamanca-en-2-y-3-dias"
-                target="_blank"
-                title="Se abre en una nueva ventana"
-                >Salamanca en 2 y 3 días</a
-              >
-            </figcaption>
-          </figure>
+    <section id="propuestas">
+      <h2><i class="fa-solid fa-location-dot"></i> Propuestas especiales</h2>
+      <!-- Las galerías de imágenes se colocarán en un div para maquetar todo el contenido lo más automáticamente posible -->
+      <div>
+        <!-- Cada figcaption tiene un enlace a una página externa, por eso se ponen target y title -->
+        <figure>
+          <img src="img/planes1.jpg" alt="" />
+          <figcaption>
+            <a
+              href="https://salamanca.es/es/propuestas-especiales/salamanca-en-2-y-3-dias"
+              target="_blank"
+              title="Se abre en una nueva ventana"
+              >Salamanca en 2 y 3 días</a
+            >
+          </figcaption>
+        </figure>
 
-          <figure>
-            <img src="img/planes2.jpg" alt="" />
-            <figcaption>
-              <a
-                href="https://salamanca.es/es/propuestas-especiales/itemlist/category/185-los-origenes-de-la-ciudad"
-                target="_blank"
-                title="Se abre en una nueva ventana"
-                >Los orígenes de la ciudad</a
-              >
-            </figcaption>
-          </figure>
+        <figure>
+          <img src="img/planes2.jpg" alt="" />
+          <figcaption>
+            <a
+              href="https://salamanca.es/es/propuestas-especiales/itemlist/category/185-los-origenes-de-la-ciudad"
+              target="_blank"
+              title="Se abre en una nueva ventana"
+              >Los orígenes de la ciudad</a
+            >
+          </figcaption>
+        </figure>
 
-          <figure>
-            <img src="img/planes3.jpg" alt="" />
-            <figcaption>
-              <a
-                href="https://salamanca.es/es/propuestas-especiales/de-compras"
-                target="_blank"
-                title="Se abre en una nueva ventana"
-                >De compras</a
-              >
-            </figcaption>
-          </figure>
+        <figure>
+          <img src="img/planes3.jpg" alt="" />
+          <figcaption>
+            <a
+              href="https://salamanca.es/es/propuestas-especiales/de-compras"
+              target="_blank"
+              title="Se abre en una nueva ventana"
+              >De compras</a
+            >
+          </figcaption>
+        </figure>
 
-          <figure>
-            <img src="img/planes4.jpg" alt="" />
-            <figcaption>
-              <a
-                href="https://salamanca.es/es/propuestas-especiales/salamanca-ciudad-del-espanol"
-                target="_blank"
-                title="Se abre en una nueva ventana"
-                >Salamanca, ciudad del español</a
-              >
-            </figcaption>
-          </figure>
+        <figure>
+          <img src="img/planes4.jpg" alt="" />
+          <figcaption>
+            <a
+              href="https://salamanca.es/es/propuestas-especiales/salamanca-ciudad-del-espanol"
+              target="_blank"
+              title="Se abre en una nueva ventana"
+              >Salamanca, ciudad del español</a
+            >
+          </figcaption>
+        </figure>
 
-          <figure>
-            <img src="img/planes5.jpg" alt="" />
-            <figcaption>
-              <a
-                href="https://salamanca.es/es/propuestas-especiales/no-te-puedes-perder"
-                target="_blank"
-                title="Se abre en una nueva ventana"
-                >No te puedes perder...</a
-              >
-            </figcaption>
-          </figure>
+        <figure>
+          <img src="img/planes5.jpg" alt="" />
+          <figcaption>
+            <a
+              href="https://salamanca.es/es/propuestas-especiales/no-te-puedes-perder"
+              target="_blank"
+              title="Se abre en una nueva ventana"
+              >No te puedes perder...</a
+            >
+          </figcaption>
+        </figure>
 
-          <figure>
-            <img src="img/planes6.jpg" alt="" />
-            <figcaption>
-              <a
-                href="https://salamanca.es/es/propuestas-especiales/jovenes-ciudad-de-cultura-y-ocio-nocturno"
-                target="_blank"
-                title="Se abre en una nueva ventana"
-                >Jóvenes, ciudad de cultura y ocio nocturno</a
-              >
-            </figcaption>
-          </figure>
+        <figure>
+          <img src="img/planes6.jpg" alt="" />
+          <figcaption>
+            <a
+              href="https://salamanca.es/es/propuestas-especiales/jovenes-ciudad-de-cultura-y-ocio-nocturno"
+              target="_blank"
+              title="Se abre en una nueva ventana"
+              >Jóvenes, ciudad de cultura y ocio nocturno</a
+            >
+          </figcaption>
+        </figure>
 
-          <figure>
-            <img src="img/planes7.jpg" alt="" />
-            <figcaption>
-              <a
-                href="https://salamanca.es/es/propuestas-especiales/salamanca-para-comersela"
-                target="_blank"
-                title="Se abre en una nueva ventana"
-                >Salamanca para comérsela</a
-              >
-            </figcaption>
-          </figure>
+        <figure>
+          <img src="img/planes7.jpg" alt="" />
+          <figcaption>
+            <a
+              href="https://salamanca.es/es/propuestas-especiales/salamanca-para-comersela"
+              target="_blank"
+              title="Se abre en una nueva ventana"
+              >Salamanca para comérsela</a
+            >
+          </figcaption>
+        </figure>
 
-          <figure>
-            <img src="img/planes8.jpg" alt="" />
-            <figcaption>
-              <a
-                href="https://salamanca.es/es/propuestas-especiales/para-los-mas-selectos"
-                target="_blank"
-                title="Se abre en una nueva ventana"
-                >Para los más selectos</a
-              >
-            </figcaption>
-          </figure>
+        <figure>
+          <img src="img/planes8.jpg" alt="" />
+          <figcaption>
+            <a
+              href="https://salamanca.es/es/propuestas-especiales/para-los-mas-selectos"
+              target="_blank"
+              title="Se abre en una nueva ventana"
+              >Para los más selectos</a
+            >
+          </figcaption>
+        </figure>
 
-          <figure>
-            <img src="img/planes9.jpg" alt="" />
-            <figcaption>
-              <a
-                href="https://salamanca.es/es/propuestas-especiales/con-ninos"
-                target="_blank"
-                title="Se abre en una nueva ventana"
-                >Con niños</a
-              >
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+        <figure>
+          <img src="img/planes9.jpg" alt="" />
+          <figcaption>
+            <a
+              href="https://salamanca.es/es/propuestas-especiales/con-ninos"
+              target="_blank"
+              title="Se abre en una nueva ventana"
+              >Con niños</a
+            >
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <section id="transportes">
-        <h2>Transportes</h2>
-        <p>
-          Salamanca cuenta con una buena red de transporte público, incluyendo
-          autobuses urbanos e interurbanos. También es accesible por carretera y
-          tiene una estación de tren que conecta con otras ciudades importantes.
-        </p>
-        <div>
-          <figure>
-            <img src="img/Renfe_Logo.png" alt="Logo de Renfe" />
-          </figure>
-          <figure>
-            <img src="img/ALSA_2019_logo.svg.png" alt="Logo de ALSA" />
-          </figure>
-          <figure>
-            <img
-              src="img/logo-vector-avanza-grupo.1.png"
-              alt="Logo de Avanza"
-            />
-          </figure>
-          <figure>
-            <img src="img/Logo-Salamanca.png" alt="Logo de Flixbus" />
-          </figure>
-        </div>
-      </section>
-    </main>
+    <section id="transportes">
+      <h2><i class="fa-solid fa-truck-plane"></i> Transportes</h2>
+      <p>
+        Salamanca cuenta con una buena red de transporte público, incluyendo
+        autobuses urbanos e interurbanos. También es accesible por carretera y
+        tiene una estación de tren que conecta con otras ciudades importantes.
+      </p>
+      <div>
+        <figure>
+          <img src="img/Renfe_Logo.png" alt="Logo de Renfe" />
+        </figure>
+        <figure>
+          <img src="img/ALSA_2019_logo.svg.png" alt="Logo de ALSA" />
+        </figure>
+        <figure>
+          <img src="img/logo-vector-avanza-grupo.1.png" alt="Logo de Avanza" />
+        </figure>
+        <figure>
+          <img src="img/Logo-Salamanca.png" alt="Logo de Flixbus" />
+        </figure>
+      </div>
+    </section>
 
     <footer>
       <p>

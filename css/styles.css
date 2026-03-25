@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
-
+/* Variables CSS. Se ponen al inicio y después, cuando se quieren usar, se incluyen con la función var() */
 :root {
   --dorado: #d4af37;
   --azul-real: #1a3c5e;
@@ -10,20 +9,26 @@
   --alto-menu-responsive: 7em;
 }
 
+/* Selector universal. Se aplica a todos los elementos de la página */
 * {
+  /* Se quitan los márgenes y rellenos por defecto */
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  /* Estilos comunes para todo el texto: tipografía, color e interlineado */
   font-family: "Lato", sans-serif;
+  color: var(--azul-real);
+  line-height: 1.6;
+  /* Scroll suave cuando me muevo por la página a través de los enlaces del menú */
   scroll-behavior: smooth;
 }
 
+/* El color de fondo de la página (o la imagen o degradado) se define en el body */
 body {
   background-color: var(--blanco-cremoso);
-  color: var(--azul-real);
-  line-height: 1.6;
 }
 
+/* Todos los títulos de la página van a tener la misma tipografía y el mismo color, por eso se define un selector múltiple */
 h1,
 h2 {
   font-family: "Cormorant Garamond", serif;
@@ -33,18 +38,22 @@ h2 {
 figure {
   border-radius: 10px;
   box-shadow: var(--gris-piedra) 4px 4px 8px;
+  /* Overflow sirve para que los img no salgan fuera del borde del figure. Nos servirá para los bordes redondeados y el zoom en la imagen al pasar el ratón */
   overflow: hidden;
 }
 
-figure > img {
+/* Todos los img de la página van a tener el mismo formato. Se van a adaptar al figure padre e, independientemente de su ancho y alto, cubrirán el espacio desde el centro */
+img {
   width: 100%;
   height: 100%;
   vertical-align: middle;
   object-fit: cover;
   object-position: center;
+  /* Para que la transición al hacer el hover sea suave */
   transition: 0.5s;
 }
 
+/* Cuando pasamos el ratón sobre el figure (hover) hay cambios en su hojo img */
 figure:hover > img {
   transform: scale(1.1);
   filter: grayscale(100%);
@@ -56,16 +65,19 @@ p {
 }
 
 header {
+  /* Tamaño de la cabecera para que en la primera pantalla entre también el menú */
   height: calc(100vh - 3em);
   background-image: url(../img/cabecera.jpg);
   background-size: cover;
   background-position: center right;
   background-attachment: fixed;
+  /* Colocación del h1 centrado verticalmente */
   display: flex;
   align-items: center;
   padding-left: var(--padding-lateral);
 }
 
+/* Filtro de color sobre la imagen del header, pero sin afectar al h1 (before es un pseudo elemento) */
 header::before {
   content: "";
   position: absolute;
@@ -83,7 +95,9 @@ header > h1 {
   line-height: 0.8em;
 }
 
+/* Maquetación del menú */
 #menu {
+  /* Se coloca en su posición por defecto pero al hacer scroll se queda pegado arriba */
   position: sticky;
   top: 0;
   z-index: 1;
@@ -93,9 +107,11 @@ header > h1 {
 #menu > ul {
   height: var(--alto-menu);
   padding: 0 var(--padding-lateral);
+  /* Contenedor flexible para que las opciones se coloquen automáticamente */
   display: flex;
   justify-content: space-between;
   align-items: center;
+  /* Quita los bullet points de las opciones */
   list-style: none;
 }
 
@@ -104,9 +120,12 @@ header > h1 {
   font-size: 1rem;
 }
 
+/* Maquetación de las secciones */
 section {
   padding: 0 var(--padding-lateral);
+  /* El alto también salvará el menú */
   min-height: calc(100vh - calc(2 * var(--alto-menu)));
+  /* El scroll salvará el menú */
   scroll-margin-top: var(--alto-menu);
   padding-bottom: var(--padding-lateral);
 }
@@ -115,17 +134,26 @@ section > h2 {
   font-size: 4rem;
   letter-spacing: 0.2em;
   background-color: var(--azul-real);
+  /* Los márgenes izquierdo y derecho del h2 es negativo para que llegue hasta el borde de la pantalla, ya que tiene el padding de la sección */
   margin: 0 calc(var(--padding-lateral) * (-1));
+  /* Se deja un margen bajo el título para que no se pegue el contenido */
   margin-bottom: 1rem;
   padding: 1rem var(--padding-lateral);
+}
+
+section > h2 > i {
+  color: var(--dorado);
 }
 
 #ciudad > div {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  /* Separación entre los hijos del contenedor flexible */
   gap: 2rem;
-  & * {
+  /* Este selector implica en el que estamos más > *, es decir, todos los hijos directos de #ciudad > div. Da error en el validador porque viene heredado de SCSS y todavía no está en el estándar */
+  & > * {
+    /* Los hijos de un contenedor flexible con flex: 1 tienen todos el mismo tamaño */
     flex: 1;
   }
 }
@@ -136,10 +164,13 @@ section > h2 {
   align-items: center;
   gap: 2rem;
   & > figure {
+    /* Este flex hace que crezcan y decrezcan igual, teniendo un tamaño preferente de 250px */
     flex: 1 1 250px;
     height: 250px;
+    /* El position: relative es necesario para colocar el figcaption sobre la imagen */
     position: relative;
     & > figcaption {
+      /* El figcaption tiene position: absolute para ponerse encima y se coloca ocupando todo el figure */
       position: absolute;
       top: 0;
       left: 0;
@@ -152,6 +183,7 @@ section > h2 {
       align-items: center;
       text-align: center;
       padding: 1rem;
+      /* Es transparente hasta que se pasa el ratón por encima */
       opacity: 0;
       transition: 0.5s;
       & > a {
@@ -175,6 +207,7 @@ section > h2 {
     flex: 1;
     max-width: 250px;
     & :hover {
+      /* A los logos de las empresas de transporte se les quita el escalado y el filtro */
       transform: none;
       filter: none;
     }
@@ -195,6 +228,9 @@ footer {
   }
 }
 
+/* Adaptación a otros tamaños de pantalla (media queries) */
+
+/* Para pantallas de menos de 1100px de ancho, se hace más pequeño el texto de los h2 y el contenido de la sección ciudad se pone en vertical */
 @media screen and (max-width: 1100px) {
   section > h2 {
     font-size: 2rem;
@@ -205,12 +241,14 @@ footer {
   }
 }
 
+/* Para pantallas de menos de 800px de ancho, se hace más pequeño el h1 */
 @media screen and (max-width: 800px) {
   header > h1 {
     font-size: 4rem;
   }
 }
 
+/* Para pantallas de menos de 500px de ancho, se hace más pequeño el tamaño del texto de los párrafos y el menú se coloca en vertical. Por esto, hay que redimensionar la cabecera y el scroll de las secciones. Por último, los logos de los transportes se ponen también en vertical */
 @media screen and (max-width: 500px) {
   p {
     font-size: 1rem;
